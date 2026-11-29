@@ -74,6 +74,9 @@ final class L {
         p("too_big", "Too big for this screen at true size — fitted instead.", "Trop grand pour cet écran en taille réelle — ajusté.");
         p("need_address", "Enter the phone's address.", "Saisissez l'adresse du téléphone.");
         p("need_pin", "Enter the 6-digit PIN.", "Saisissez le code PIN à 6 chiffres.");
+        p("float_btn", "⧉  Floating window", "⧉  Fenêtre flottante");
+        p("float_perm", "Allow \"Display over other apps\" for Twinscreen, then tap again. On Xiaomi, also allow \"Display pop-up windows\".",
+                "Autorisez « Afficher par-dessus les autres applis » pour Twinscreen, puis réessayez. Sur Xiaomi, autorisez aussi « Afficher les fenêtres pop-up ».");
         p("sending_title", "Sending to the other device…", "Envoi vers l'autre appareil…");
     }
 

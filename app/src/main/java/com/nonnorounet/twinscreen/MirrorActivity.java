@@ -66,6 +66,9 @@ public class MirrorActivity extends Activity implements LinkService.Listener, Su
         sv.setOnTouchListener(this::onTouch);
         root.addView(sv, new FrameLayout.LayoutParams(1, 1, Gravity.CENTER));
 
+        LinkService ls = LinkService.get();
+        if (ls != null) ls.closeFloat();
+
         buildBar();
         setContentView(root);
         root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
@@ -147,6 +150,12 @@ public class MirrorActivity extends Activity implements LinkService.Listener, Su
         });
         bar.addView(audioBtn);
         bar.addView(barBtn("📎", "Send files", v -> pickFiles()));
+        bar.addView(barBtn("⧉", "Floating window", v -> {
+            if (MainActivity.openFloating(this)) {
+                moveTaskToBack(true);
+                finish();
+            }
+        }));
         bar.addView(divider());
         bar.addView(barBtn("✕", "Close", v -> finish()));
 
@@ -306,14 +315,7 @@ public class MirrorActivity extends Activity implements LinkService.Listener, Su
             }
             return true;
         }
-        int n = Math.min(e.getPointerCount(), 10);
-        int idx = e.getActionIndex();
-        float w = Math.max(1, v.getWidth()), hh = Math.max(1, v.getHeight());
-        Io.Buf b = new Io.Buf().b(e.getActionMasked()).b(e.getPointerId(idx)).b(n);
-        for (int i = 0; i < n; i++) {
-            b.b(e.getPointerId(i)).f(clamp(e.getX(i) / w)).f(clamp(e.getY(i) / hh));
-        }
-        s.sendAsync(Proto.TOUCH, b.bytes());
+        s.sendAsync(Proto.TOUCH, Touch.encode(e, v));
         return true;
     }
 

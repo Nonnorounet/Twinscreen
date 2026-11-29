@@ -110,6 +110,7 @@ public class LinkService extends Service implements ScreenStreamer.Out, AudioStr
     private volatile byte[] csd;
     private volatile VideoSink sink;
     private AudioPlayer player;
+    private FloatWindow floatWin;
 
     // ------------------------------------------------------------ lifecycle
 
@@ -517,6 +518,20 @@ public class LinkService extends Service implements ScreenStreamer.Out, AudioStr
         sendAsync(Proto.KEY, new byte[]{(byte) code});
     }
 
+    /** Main thread. Shows the floating mirror window (overlay permission must be granted). */
+    void openFloat() {
+        if (role != Role.JOIN) return;
+        if (floatWin == null) floatWin = new FloatWindow(this);
+        floatWin.open();
+    }
+
+    /** Main thread. */
+    void closeFloat() {
+        FloatWindow f = floatWin;
+        floatWin = null;
+        if (f != null) f.close();
+    }
+
     private synchronized void startPlayer(int rate, int ch) {
         if (player != null) player.release();
         try {
@@ -728,6 +743,7 @@ public class LinkService extends Service implements ScreenStreamer.Out, AudioStr
             Io.close(ss);
         }, "tws-close").start();
         unregisterNsd();
+        closeFloat();
         if (screen != null) screen.stop();
         if (audio != null) audio.stop();
         if (projection != null) {

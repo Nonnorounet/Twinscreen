@@ -15,7 +15,7 @@ import android.widget.TextView;
 final class Ui {
     private Ui() {}
 
-    static int dp(Activity a, float v) {
+    static int dp(android.content.Context a, float v) {
         return Math.round(v * a.getResources().getDisplayMetrics().density);
     }
 
@@ -26,7 +26,7 @@ final class Ui {
         return c;
     }
 
-    static boolean night(Activity a) {
+    static boolean night(android.content.Context a) {
         return (a.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
     }
 

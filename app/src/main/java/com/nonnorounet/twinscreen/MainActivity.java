@@ -315,6 +315,9 @@ public class MainActivity extends Activity implements LinkService.Listener {
         }
         box.addView(Ui.text(this, L.f("connected_to", s.peerName), 18, true), Ui.full(this, 16));
         box.addView(Ui.bigButton(this, L.t("open_mirror"), v -> startActivity(new Intent(this, MirrorActivity.class))), Ui.full(this, 12));
+        box.addView(Ui.button(this, L.t("float_btn"), v -> {
+            if (openFloating(this)) moveTaskToBack(true);
+        }), Ui.full(this, 8));
         box.addView(Ui.button(this, L.t("send_files"), v -> pickFiles()), Ui.full(this, 8));
         transferView = Ui.text(this, "", 15, false);
         box.addView(transferView, Ui.full(this, 8));
@@ -409,6 +412,23 @@ public class MainActivity extends Activity implements LinkService.Listener {
             LinkService s = LinkService.get();
             if (s != null && !uris.isEmpty()) s.sendFiles(uris, null);
         }
+    }
+
+    /** Opens the floating mirror, or sends the user to grant "Display over other apps". */
+    static boolean openFloating(Activity a) {
+        LinkService s = LinkService.get();
+        if (s == null || s.role != LinkService.Role.JOIN) return false;
+        if (!Settings.canDrawOverlays(a)) {
+            Toast.makeText(a, L.t("float_perm"), Toast.LENGTH_LONG).show();
+            try {
+                a.startActivity(new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        Uri.parse("package:" + a.getPackageName())));
+            } catch (Exception ignored) {
+            }
+            return false;
+        }
+        s.openFloat();
+        return true;
     }
 
     static List<Uri> urisFrom(Intent data) {
