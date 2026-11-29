@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acc_desc">Permet à Twinscreen de transmettre à ce téléphone les appuis et balayages faits sur la tablette. Twinscreen ne lit rien de votre écran via ce service.</string>
+</resources>

@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- tablet outline -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3"
+        android:pathData="M29,38 H67 A3,3 0 0 1 70,41 V63 A3,3 0 0 1 67,66 H29 A3,3 0 0 1 26,63 V41 A3,3 0 0 1 29,38 Z" />
+    <!-- phone in front -->
+    <path
+        android:fillColor="@color/ic_phone"
+        android:strokeColor="@color/ic_bg"
+        android:strokeWidth="2.5"
+        android:pathData="M59,44 H73 A3,3 0 0 1 76,47 V73 A3,3 0 0 1 73,76 H59 A3,3 0 0 1 56,73 V47 A3,3 0 0 1 59,44 Z" />
+</vector>
